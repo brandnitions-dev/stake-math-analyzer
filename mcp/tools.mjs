@@ -103,7 +103,7 @@ export async function handleRpc(msg) {
     return reply({
       protocolVersion: params?.protocolVersion || '2025-06-18',
       capabilities: { tools: {} },
-      serverInfo: { name: 'stake-math-analyzer', version: '1.0.0' },
+      serverInfo: { name: 'stake-math-analyzer', version: '1.1.0' },
       instructions: 'Analyze Stake Engine math folders. Pass the absolute path of the folder holding index.json as "dir".',
     });
   }

@@ -1,6 +1,6 @@
 {
   "name": "stake-math-analyzer",
-  "version": "1.1.0",
+  "version": "1.1.0+codex.20261203213628",
   "description": "Exact Stake Engine math dashboard and read-only MCP analysis",
   "author": {
     "name": "Local developer"

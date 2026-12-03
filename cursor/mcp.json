@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "stake-math-analyzer": {
-      "command": "node",
-      "args": ["C:/Users/Emex33/Documents/DUKE NUKEM 2/math-analyzer-plugin/mcp/server.mjs"]
-    }
-  }
-}

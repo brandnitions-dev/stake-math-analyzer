@@ -78,7 +78,7 @@ Optional thresholds (defaults): `rtpTolerance` 0.0005, `rtpSpread` 0.005, `absur
 The folder is both a plugin and a one-plugin marketplace.
 
 ```
-/plugin marketplace add "C:/Users/Emex33/Documents/DUKE NUKEM 2/math-analyzer-plugin"
+/plugin marketplace add "/absolute/path/to/stake-math-analyzer"
 /plugin install stake-math-analyzer@stake-math-tools
 ```
 
