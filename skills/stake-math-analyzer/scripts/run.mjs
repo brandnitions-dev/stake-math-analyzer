@@ -1,0 +1,6 @@
+import fs from 'node:fs';import path from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';import {spawnSync} from 'node:child_process';
+const here=path.dirname(fileURLToPath(import.meta.url)),pointer=path.join(here,'plugin-root.json');const root=fs.existsSync(pointer)?JSON.parse(fs.readFileSync(pointer)).root:path.resolve(here,'../../..');
+const [command='dashboard',dir,...args]=process.argv.slice(2);if(!dir)throw Error('Usage: run.mjs dashboard|report|json|check|verify <absolute-math-folder>');
+if(command==='dashboard'){const {launchDashboard}=await import(pathToFileURL(path.join(root,'server/launch.mjs')));console.log(JSON.stringify(await launchDashboard(dir)))}
+else if(command==='verify'){const {verifyBooks}=await import(pathToFileURL(path.join(root,'core/loader.mjs')));const result=verifyBooks(dir);console.log(JSON.stringify(result,null,2));if(result.some(r=>r.status==='fail'))process.exitCode=1;}
+else{if(!['report','json','check'].includes(command))throw Error('Unknown command');const r=spawnSync(process.execPath,[path.join(root,'bin/math-dashboard.mjs'),command,dir,...args],{stdio:'inherit',windowsHide:true});if(r.error)throw r.error;process.exitCode=r.status??1;}

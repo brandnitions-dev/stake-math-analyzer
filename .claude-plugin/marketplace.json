@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "stake-math-tools",
+  "description": "Local marketplace for the Stake Engine math analyzer plugin",
+  "owner": { "name": "Max" },
+  "plugins": [
+    {
+      "name": "stake-math-analyzer",
+      "description": "Exact Stake Engine math dashboard, CLI checks and MCP tools.",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}

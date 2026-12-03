@@ -1,0 +1,5 @@
+node_modules/
+*.log
+.env*
+local-install.json
+docs/dashboard-duke2.png

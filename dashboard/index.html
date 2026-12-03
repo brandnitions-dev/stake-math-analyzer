@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math Analyzer</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">x</div>
+      <div>
+        <h1>Math Analyzer</h1>
+        <div class="sub" id="mathDir">Loading…</div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="analysis" role="tab">Analysis</button>
+      <button class="tab" data-tab="verify" role="tab">Verify fairness</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <div class="group">
+        <span class="lbl">Version</span>
+        <div class="pills" id="versions"></div>
+        <button class="ghost" id="addVersion" title="Load another math folder">+ Load folder</button>
+      </div>
+      <div class="group">
+        <span class="lbl">Mode</span>
+        <div class="pills" id="modes"></div>
+      </div>
+    </section>
+
+    <div id="error" class="error" hidden></div>
+
+    <section id="tab-analysis">
+      <div class="cards" id="cards"></div>
+
+      <div class="split">
+        <section class="panel">
+          <div class="panel-head"><h2>Payout personality <span class="hint-inline">every mode, exact from the published outcome tables</span></h2><span class="hint">Click a mode to select it</span></div>
+          <div class="pp-head"><span>Mode</span><span>Max win chance</span><span>Stake back</span><span>Top-heavy RTP</span><span>RTP by payout size (x cost)</span></div>
+          <div id="personality"></div>
+        </section>
+
+        <section class="panel odds-panel">
+          <div class="panel-head">
+            <h2>Odds <span class="muted" id="oddsMode"></span></h2>
+            <div class="seg" id="unitSeg">
+              <button data-unit="bet" class="on">× bet</button>
+              <button data-unit="cost">× mode cost</button>
+            </div>
+          </div>
+          <div class="chips" id="chips"></div>
+          <div class="odds-big">
+            <label class="custom big-input"><input id="customX" type="number" min="0" step="any" placeholder="payout"><span class="unit" id="customUnit">x</span></label>
+            <div id="oddsResult"></div>
+          </div>
+          <div class="panel-head sub-head">
+            <h3>Pay ranges</h3>
+            <div class="seg" id="rangeSeg">
+              <button data-range="range" class="on">Range</button>
+              <button data-range="better">Or better</button>
+            </div>
+          </div>
+          <div class="scroll"><table class="tbl compact" id="ranges"></table></div>
+        </section>
+      </div>
+
+      <div class="grid2">
+        <section class="panel">
+          <div class="panel-head"><h2>Tuning checks</h2><span class="hint" id="checksHint"></span></div>
+          <ul class="flags" id="flags"></ul>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Pay curve</h2><span class="hint">1 in N per tier, log scale. Smooth curves step down evenly.</span></div>
+          <div id="curve"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="tab-verify" hidden>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Book integrity</h2>
+          <button class="primary" id="verifyAll">Verify all books</button>
+        </div>
+        <p class="hint">Every lookup-table row must have a book with the same id, the same <code>payoutMultiplier</code> and a matching <code>finalWin</code>. Books not referenced by the lookup table are flagged.</p>
+        <div class="scroll"><table class="tbl" id="verifyTbl"></table></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Draw an outcome <span class="muted" id="drawMode"></span></h2></div>
+        <p class="hint">Illustration of weighted selection: a uniform number in [0, 1) is scaled to the total weight and the book whose cumulative weight range contains it is chosen. This shows how the published weights set each outcome's chance; it is not the live RGS random source.</p>
+        <div class="draw-row">
+          <label class="custom"><span>Random number</span><input id="drawR" type="number" min="0" max="0.999999999" step="any" value="0.5"></label>
+          <button class="ghost" id="drawRandom">Random</button>
+          <button class="primary" id="drawGo">Draw</button>
+        </div>
+        <div id="drawOut"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="foot">Computed exactly from the published lookup tables. No sampling. <span id="analyzerVer"></span></footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

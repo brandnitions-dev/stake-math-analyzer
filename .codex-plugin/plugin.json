@@ -1,0 +1,21 @@
+{
+  "name": "stake-math-analyzer",
+  "version": "1.1.0",
+  "description": "Exact Stake Engine math dashboard and read-only MCP analysis",
+  "author": {
+    "name": "Local developer"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Stake Math Analyzer",
+    "shortDescription": "Audit RTP, payout odds and exported books.",
+    "longDescription": "Analyze Stake Engine lookup tables and books; launch the local dashboard.",
+    "developerName": "Local developer",
+    "category": "Productivity",
+    "capabilities": [
+      "tools"
+    ],
+    "defaultPrompt": "Help me use Stake Math Analyzer."
+  },
+  "mcpServers": "./.mcp.json"
+}

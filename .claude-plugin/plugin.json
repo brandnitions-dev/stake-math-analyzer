@@ -1,0 +1,7 @@
+{
+  "name": "stake-math-analyzer",
+  "description": "Exact Stake Engine math dashboard: RTP, payout personality, odds and pay ranges per mode, realistic-curve, cap and book-integrity checks with pass/caution/fail flags. Includes /math-dashboard, /math-check and an MCP server.",
+  "version": "1.0.0",
+  "author": { "name": "Max" },
+  "keywords": ["stake-engine", "slots", "math", "rtp", "odds", "dashboard"]
+}

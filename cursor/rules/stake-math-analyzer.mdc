@@ -1,0 +1,16 @@
+---
+description: Stake Engine math analysis (RTP, odds, pay ranges, curve and cap checks) with the local math-analyzer tools
+globs: ["**/index.json", "**/lookUpTable_*.csv", "**/books_*.jsonl*", "**/math-analyzer.config.json"]
+alwaysApply: false
+---
+
+When the user works on Stake Engine game math (index.json, lookUpTable_*.csv, books_*.jsonl.zst):
+
+- Compute numbers with the analyzer, never by eye: `node <analyzer>/bin/math-dashboard.mjs report <mathDir>` (text), `json <mathDir>` (data), `check <mathDir>` (exit 1 on FAIL; `--strict` also on CAUTION).
+- Launch the dashboard with `node <analyzer>/bin/math-dashboard.mjs <mathDir>` (opens http://127.0.0.1:4777). Pass several `name=dir` arguments to compare versions.
+- If the MCP server `stake-math-analyzer` is configured, prefer its tools: analyze_math, pay_ranges, payout_odds, verify_books, get_book (pass the absolute math folder as `dir`).
+- Lookup rows are `id,weight,payoutMultiplier`; payoutMultiplier is hundredths of the base bet. Mode `cost` is in base bets. "x cost" = payout/cost, "x bet" = payout in base bets (caps are in x bet).
+- After any math change, re-run `check` and report every CAUTION/FAIL with a concrete tuning step (gap -> add books, cliff/rebound -> smooth weights, absurd-odds -> raise weight or remove books, thin-tier -> more distinct books, rtp -> re-fit).
+- Settings live in `math-analyzer.config.json` (targetRtp, cap, labels, versions, thresholds) in the math folder or a parent.
+
+Replace `<analyzer>` with the path of the math-analyzer-plugin folder.

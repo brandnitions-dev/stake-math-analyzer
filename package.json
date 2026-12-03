@@ -1,0 +1,22 @@
+{
+  "name": "stake-math-analyzer",
+  "version": "1.1.0",
+  "description": "Exact Stake Engine math analysis dashboard, CLI and MCP server: RTP, odds, pay ranges, volatility, cap and realistic-curve checks from lookup tables and books.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=22.15"
+  },
+  "bin": {
+    "math-dashboard": "bin/math-dashboard.mjs",
+    "stake-math-mcp": "mcp/server.mjs"
+  },
+  "scripts": {
+    "start": "node bin/math-dashboard.mjs",
+    "report": "node bin/math-dashboard.mjs report",
+    "check": "node bin/math-dashboard.mjs check",
+    "mcp": "node mcp/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

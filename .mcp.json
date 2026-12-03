@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "stake-math-analyzer": {
+      "command": "node",
+      "args": [
+        "mcp/server.mjs"
+      ],
+      "cwd": "."
+    }
+  }
+}

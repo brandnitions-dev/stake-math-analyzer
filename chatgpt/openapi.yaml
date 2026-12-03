@@ -1,0 +1,55 @@
+openapi: 3.1.0
+info:
+  title: Stake Math Analyzer
+  version: 1.0.0
+  description: Exact analysis of Stake Engine slot math (RTP, odds, pay ranges, curve and cap checks, book integrity) served by the local math-dashboard server.
+servers:
+  - url: https://YOUR-TUNNEL-HOST.example
+    description: Replace with the public HTTPS URL of your tunnel to http://127.0.0.1:4777 (start the server with --lock first)
+paths:
+  /api/versions:
+    get:
+      operationId: listVersions
+      summary: List the math versions (folders) loaded in the dashboard server
+      responses:
+        "200": { description: Versions and config, content: { application/json: { schema: { type: object } } } }
+  /api/tools/analyze_math:
+    get:
+      operationId: analyzeMath
+      summary: Full analysis of every mode with pass/caution/fail flags
+      parameters:
+        - { name: version, in: query, required: false, schema: { type: string }, description: Version name from listVersions (default first) }
+        - { name: cap, in: query, required: false, schema: { type: number }, description: Max win cap in x bet }
+        - { name: targetRtp, in: query, required: false, schema: { type: number }, description: Target RTP, e.g. 96.5 }
+      responses:
+        "200": { description: Analysis summary, content: { application/json: { schema: { type: object } } } }
+  /api/tools/pay_ranges:
+    get:
+      operationId: payRanges
+      summary: Pay-range table for one mode (probability, 1 in N, share of RTP per payout bucket)
+      parameters:
+        - { name: version, in: query, required: false, schema: { type: string } }
+        - { name: mode, in: query, required: true, schema: { type: string }, description: Mode name, e.g. base }
+        - { name: unit, in: query, required: false, schema: { type: string, enum: [bet, cost] } }
+      responses:
+        "200": { description: Pay ranges, content: { application/json: { schema: { type: object } } } }
+  /api/tools/payout_odds:
+    get:
+      operationId: payoutOdds
+      summary: Odds of winning at least a payout in one mode
+      parameters:
+        - { name: version, in: query, required: false, schema: { type: string } }
+        - { name: mode, in: query, required: true, schema: { type: string } }
+        - { name: payout, in: query, required: true, schema: { type: number }, description: Payout multiple, e.g. 1000 }
+        - { name: unit, in: query, required: false, schema: { type: string, enum: [bet, cost] } }
+      responses:
+        "200": { description: Odds, content: { application/json: { schema: { type: object } } } }
+  /api/tools/verify_books:
+    get:
+      operationId: verifyBooks
+      summary: Check every lookup row has a matching book with the same payout
+      parameters:
+        - { name: version, in: query, required: false, schema: { type: string } }
+        - { name: mode, in: query, required: false, schema: { type: string } }
+      responses:
+        "200": { description: Verification results, content: { application/json: { schema: { type: array, items: { type: object } } } } }
